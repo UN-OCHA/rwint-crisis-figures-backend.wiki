@@ -94,6 +94,72 @@ See previous response.
 </details>
 
 ---
+
+- Embed all values
+```
+/indicators/42?with[]=values
+```
+
+<details><summary>Sample Response</summary>
+
+```json
+{
+    "id": 3048,
+    "name": "Civilians Injured (per year)",
+    "organization": "UNAMA",
+    "values": [
+        {
+            "id": 20534,
+            "date": "2009-12-31T00:00:00+00:00",
+            "value": 3566,
+            "sourceUrl": "https://m.reliefweb.int/report/340215"
+        },
+        {
+            "id": 20535,
+            "date": "2010-12-31T00:00:00+00:00",
+            "value": 4343,
+            "sourceUrl": "https://m.reliefweb.int/report/391212"
+        },
+        {
+            "id": 20536,
+            "date": "2011-12-31T00:00:00+00:00",
+            "value": 4507,
+            "sourceUrl": "https://m.reliefweb.int/report/474741"
+        }
+    ],
+    "country": "/countries/afg"
+}
+```
+</details>
+
+---
+
+- Embed latest value
+```
+/indicators/42?with[]=values&preset=latest
+```
+
+<details><summary>Sample Response</summary>
+
+```json
+{
+    "id": 3048,
+    "name": "Civilians Injured (per year)",
+    "organization": "UNAMA",
+    "values": [
+        {
+            "id": 20545,
+            "date": "2019-09-30T00:00:00+00:00",
+            "value": 5676,
+            "sourceUrl": "https://m.reliefweb.int/report/3355843"
+        }
+    ],
+    "country": "/countries/afg"
+}
+```
+</details>
+
+---
 > For one "base indicator", get the list of indicators, countries, latest value and date (https://data.worldbank.org/indicator/DT.ODA.ODAT.CD?view=chart) ```/indicator?terms='@term_people_in_need'&preset=latest``` *This will only return the indicator name and country, we would need to modify the call to get the values when calling ```/indicator```*
 >> See (Indicator Values) section below for an example of retrieving values filtered associated with an indicator.
 
@@ -132,7 +198,7 @@ See previous response.
 
 ---
 
-- Embed values.
+- Embed latest value.
 - Filter by term name.
 ```
 /indicators?terms.name=health_facilities_attacks&with[]=values
@@ -152,8 +218,7 @@ See previous response.
                 "date": "2014-02-21T00:00:00+00:00",
                 "value": 13612000,
                 "sourceUrl": "https://m.reliefweb.int/report/639475"
-            },
-            ...
+            }
         ],
         "country": "/countries/cod"
     },
@@ -186,7 +251,7 @@ See previous response.
 >
 > For one country, get all the indicators, their tags and data history `/indicator?country='@country_afghanistan'&preset=history` _same comment as above_
 
-- Embed values.
+- Embed latest value.
 - Embed terms.
 - Filter by term name.
 - Filter by country.
@@ -208,72 +273,6 @@ See previous response.
                 "date": "2009-12-31T00:00:00+00:00",
                 "value": 3566,
                 "sourceUrl": "https://m.reliefweb.int/report/340215"
-            },
-            {
-                "id": 20535,
-                "date": "2010-12-31T00:00:00+00:00",
-                "value": 4343,
-                "sourceUrl": "https://m.reliefweb.int/report/391212"
-            },
-            {
-                "id": 20536,
-                "date": "2011-12-31T00:00:00+00:00",
-                "value": 4507,
-                "sourceUrl": "https://m.reliefweb.int/report/474741"
-            },
-            {
-                "id": 20537,
-                "date": "2012-12-31T00:00:00+00:00",
-                "value": 4805,
-                "sourceUrl": "https://m.reliefweb.int/report/557469"
-            },
-            {
-                "id": 20538,
-                "date": "2013-12-31T00:00:00+00:00",
-                "value": 5656,
-                "sourceUrl": "https://m.reliefweb.int/report/635890"
-            },
-            {
-                "id": 20539,
-                "date": "2014-12-31T00:00:00+00:00",
-                "value": 6849,
-                "sourceUrl": "http://m.reliefweb.int/report/854061"
-            },
-            {
-                "id": 20540,
-                "date": "2015-12-31T00:00:00+00:00",
-                "value": 7457,
-                "sourceUrl": "http://m.reliefweb.int/report/1393241"
-            },
-            {
-                "id": 20541,
-                "date": "2016-12-31T00:00:00+00:00",
-                "value": 7920,
-                "sourceUrl": "http://m.reliefweb.int/report/1888789"
-            },
-            {
-                "id": 20542,
-                "date": "2017-12-31T00:00:00+00:00",
-                "value": 7015,
-                "sourceUrl": "https://m.reliefweb.int/report/2466004"
-            },
-            {
-                "id": 20543,
-                "date": "2018-09-30T00:00:00+00:00",
-                "value": 5252,
-                "sourceUrl": "https://m.reliefweb.int/report/2824484"
-            },
-            {
-                "id": 20544,
-                "date": "2019-06-30T00:00:00+00:00",
-                "value": 2446,
-                "sourceUrl": "https://m.reliefweb.int/report/3236423"
-            },
-            {
-                "id": 20545,
-                "date": "2019-09-30T00:00:00+00:00",
-                "value": 5676,
-                "sourceUrl": "https://m.reliefweb.int/report/3355843"
             }
         ],
         "country": "/countries/afg",
