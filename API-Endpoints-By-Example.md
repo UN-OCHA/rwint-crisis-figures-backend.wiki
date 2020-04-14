@@ -1,12 +1,44 @@
-This document lists currently implemented API endpoints with entity filtering
-combinations that satisfy use cases mentioned in this [Trello card](https://trello.com/c/LmJrjmmW/77-api-define-endpoints).
+## Vocabularies
+
+> Get a list of vocabularies.
+
+### List **vocabularies**
+
+Sorting Properties: `id`, `name` and `label`.
+
+```
+/vocabularies
+```
+
+<details><summary>Sample Response</summary>
+
+```json
+[
+    {
+        "id": 1,
+        "name": "base_indicator",
+        "label": "Base Indicator"
+    },
+    {
+        "id": 2,
+        "name": "theme",
+        "label": "Theme"
+    }
+]
+```
+</details>
+
+---
 
 ## Terms
 
 > Get the list of themes for indicators (https://data.worldbank.org/indicator?tab=featured)
-```/term?vocabulary='vocabulary_theme'```
+```/terms?vocabulary='vocabulary_theme'```
 
 ### List **terms**
+
+Sorting Properties: `id`, `name` and `label`.
+
 - Filter by vocabulary name.
 ```
 /terms?vocabulary.name=theme
@@ -164,6 +196,9 @@ See previous response.
 >> See (Indicator Values) section below for an example of retrieving values filtered associated with an indicator.
 
 ### List **indicators**
+
+Sorting Properties: `id`, `name`, `organization`, `weight`, and `country.name`.
+
 - Filter by term name.
 ```
 /indicators?terms.name=children_in_need
@@ -296,6 +331,9 @@ See previous response.
 ## Indicator Values
 
 ### List **values**
+
+Sorting Properties: `id`, `date`, `value`, `sourceUrl`.
+
 - Filter by indicator ID.
 ```
 /values?indicator=/indicators/2977
@@ -328,3 +366,11 @@ See previous response.
 </details>
 
 ---
+
+## Sorting
+
+When retrieving lists, items can be sorted by certain properties exposed by the resource. Refer to the resource listing sections above for valid sorting properties. Here is an example of a request to sort **indicators** by `name` in descending order:
+
+```
+/indicators?order[name]=desc
+```
